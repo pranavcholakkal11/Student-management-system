@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>All Students</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="table-container">
+
+<div class="table-header">
+
+    <div class="header-left">
+
+        <a href="{{ url_for('admin_dashboard') }}">
+
+            <button class="back-btn">
+
+                ⬅ Back
+
+            </button>
+
+        </a>
+
+        <h1>🎓 Student Management</h1>
+
+    </div>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="🔍 Search Student..."
+        onkeyup="searchStudent()">
+
+</div>
+
+<table id="studentTable">
+
+<thead>
+
+<tr>
+
+<th>#</th>
+<th>Roll No</th>
+<th>Name</th>
+<th>Email</th>
+<th>Course</th>
+<th>Mobile</th>
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for student in students %}
+
+<tr>
+
+<td>{{ loop.index }}</td>
+
+<td>{{ student[0] }}</td>
+
+<td>{{ student[1] }} {{ student[2] }}</td>
+
+<td>{{ student[3] }}</td>
+
+<td>{{ student[4] }}</td>
+
+<td>{{ student[5] }}</td>
+
+<td>
+
+<a href="/edit_student/{{ student[0] }}">
+
+<button class="edit-btn">
+
+✏ Edit
+
+</button>
+
+</a>
+
+<a href="{{ url_for('delete_student', roll_no=student[0]) }}"
+   onclick="return confirm('Are you sure you want to delete this student?')">
+
+    <button class="delete-btn">
+
+        🗑 Delete
+
+    </button>
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+function searchStudent(){
+
+let input=document.getElementById("search").value.toUpperCase();
+
+let table=document.getElementById("studentTable");
+
+let tr=table.getElementsByTagName("tr");
+
+for(let i=1;i<tr.length;i++){
+
+let td=tr[i].getElementsByTagName("td")[2];
+
+if(td){
+
+let value=td.textContent||td.innerText;
+
+tr[i].style.display=value.toUpperCase().indexOf(input)>-1?"":"none";
+
+}
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

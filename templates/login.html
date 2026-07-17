@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Login</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Login</h1>
+
+    <form action="/login" method="POST">
+
+        <label>Email Address</label>
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Enter your Email"
+            required>
+
+        <label>Password</label>
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter your Password"
+            required>
+
+        <button type="submit" class="blue">
+            Login
+        </button>
+
+    </form>
+
+    <p>
+        Don't have an account?
+
+        <a href="/">
+            Register Here
+        </a>
+    </p>
+
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+
+<script>
+
+{% for category,message in messages %}
+
+Swal.fire({
+
+icon:"{{ category }}",
+
+title:"{{ message }}",
+
+confirmButtonText:"OK"
+
+});
+
+{% endfor %}
+
+</script>
+
+{% endif %}
+{% endwith %}
+
+</body>
+
+</html>

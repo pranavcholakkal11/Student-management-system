@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+          <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+
+<body>
+
+
+<!-- ===============================
+        Dashboard Card
+================================ -->
+
+<div class="dashboard-card">
+
+    <!-- Header -->
+
+    <div class="dashboard-header">
+
+        <h1>🎓 Student Dashboard</h1>
+
+        <h2>Welcome, {{ student[2] }} 👋</h2>
+
+    </div>
+
+    <!-- Body -->
+
+    <div class="dashboard-body">
+
+        <!-- Student Information -->
+
+        <div class="info-grid">
+
+            <div class="info-box">
+                <h3>Roll Number</h3>
+                <p>{{ student[1] }}</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Course</h3>
+                <p>{{ student[11] }}</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Email Address</h3>
+                <p>{{ student[9] }}</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Mobile Number</h3>
+                <p>{{ student[6] }}</p>
+            </div>
+
+            <div class="info-box">
+                <h3>City</h3>
+                <p>{{ student[8] }}</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Date of Birth</h3>
+                <p>{{ student[5] }}</p>
+            </div>
+
+        </div>
+
+        <!-- Buttons -->
+
+        <div class="dashboard-buttons">
+
+    <a href="{{ url_for('edit_profile') }}">
+
+        <button class="blue">
+
+            ✏ Edit Profile
+
+        </button>
+
+    </a>
+
+    <a href="{{ url_for('change_password') }}">
+
+        <button class="orange">
+
+            🔒 Change Password
+
+        </button>
+
+    </a>
+
+    <a href="{{ url_for('logout') }}">
+
+        <button class="red">
+
+            🚪 Logout
+
+        </button>
+
+    </a>
+
+</div>
+
+    </div>
+
+</div>
+
+<!-- ===============================
+      Auto Hide Toast
+================================ -->
+
+<script>
+
+setTimeout(function(){
+
+    let toast = document.getElementById("toast");
+
+    if(toast){
+
+        toast.style.opacity = "0";
+
+        setTimeout(function(){
+
+            toast.style.display = "none";
+
+        },500);
+
+    }
+
+},2500);
+
+</script>
+
+<script>
+    
+window.addEventListener("pageshow", function (event) {
+    if (event.persisted) {
+        window.location.reload();
+    }
+});
+
+</script>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+
+<script>
+
+{% for category, message in messages %}
+
+Swal.fire({
+
+    icon: "{{ category }}",
+
+    title: "{{ message }}",
+
+    confirmButtonText: "OK"
+
+});
+
+{% endfor %}
+
+</script>
+
+{% endif %}
+{% endwith %}
+
+</body>
+
+</html>

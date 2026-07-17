@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Edit Student</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="top-bar">
+
+    <a href="{{ url_for('students') }}">
+
+        <button class="back-btn">
+
+            ⬅ Back to Students
+
+        </button>
+
+    </a>
+
+</div>
+
+<div class="container">
+
+<h1>✏ Edit Student</h1>
+
+<form action="/update_student" method="POST">
+
+<input
+type="hidden"
+name="roll_no"
+value="{{ student[1] }}">
+
+<label>First Name</label>
+
+<input
+type="text"
+name="firstname"
+value="{{ student[2] }}"
+required>
+
+<label>Last Name</label>
+
+<input
+type="text"
+name="lastname"
+value="{{ student[3] }}"
+required>
+
+<label>Email</label>
+
+<input
+type="email"
+name="email"
+value="{{ student[9] }}"
+required>
+
+<label>Mobile</label>
+
+<input
+type="text"
+name="mobile"
+value="{{ student[6] }}"
+required>
+
+<label>City</label>
+
+<input
+type="text"
+name="city"
+value="{{ student[8] }}"
+required>
+
+<label>Course</label>
+
+<select name="course">
+
+<option {% if student[11]=="BCA" %}selected{% endif %}>BCA</option>
+
+<option {% if student[11]=="MCA" %}selected{% endif %}>MCA</option>
+
+<option {% if student[11]=="BTech CSE" %}selected{% endif %}>BTech CSE</option>
+
+<option {% if student[11]=="BSc Computer Science" %}selected{% endif %}>BSc Computer Science</option>
+
+<option {% if student[11]=="MTech" %}selected{% endif %}>MTech</option>
+
+</select>
+
+<br><br>
+
+<button type="submit" class="blue"> 
+    
+
+💾 Save Changes  
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html>

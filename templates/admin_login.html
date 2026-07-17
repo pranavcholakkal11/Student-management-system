@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Admin Login</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Admin Login</h1>
+
+<form action="/admin" method="POST">
+
+<label>Username</label>
+
+<input
+type="text"
+name="username"
+placeholder="Enter Admin Username"
+required>
+
+<label>Password</label>
+
+<input
+type="password"
+name="password"
+placeholder="Enter Password"
+required>
+
+<button class="green">
+
+Login
+
+</button>
+
+</form>
+
+<p>
+
+Student?
+
+<a href="/login">
+
+Student Login
+
+</a>
+
+</p>
+
+</div>
+
+</body>
+
+</html>

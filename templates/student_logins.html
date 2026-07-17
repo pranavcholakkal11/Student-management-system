@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Login History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="table-container">
+
+    <!-- ==========================
+            Page Header
+    ========================== -->
+
+    <div class="table-header">
+
+        <h1>📊 Student Login History</h1>
+
+        <a href="{{ url_for('admin_dashboard') }}">
+            <button class="blue back-btn">
+                ← Back
+            </button>
+        </a>
+
+    </div>
+
+    <!-- ==========================
+            Total Logins
+    ========================== -->
+
+    <div class="summary-card">
+
+    <h2>{{ total_logins }}</h2>
+
+    <p>Total Login Records</p>
+
+</div>
+
+    <!-- ==========================
+            Search
+    ========================== -->
+
+    <form method="GET" action="{{ url_for('student_logins') }}">
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                name="search"
+                value="{{ search }}"
+                placeholder="🔍 Search by Roll No, Name or Email">
+
+            <button type="submit" class="blue">
+
+                Search
+
+            </button>
+
+        </div>
+
+    </form>
+
+    <!-- ==========================
+            Table
+    ========================== -->
+
+    <div class="table-responsive">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Roll No</th>
+
+                    <th>Name</th>
+
+                    <th>Email</th>
+
+                    <th>Login Date</th>
+
+                    <th>Login Time</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for login in logins %}
+
+                <tr>
+
+                    <td>{{ login[0] }}</td>
+
+                    <td>{{ login[1] }}</td>
+
+                    <td>{{ login[2] }}</td>
+
+                    <td>{{ login[3] }}</td>
+
+                    <td>{{ login[4] }}</td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

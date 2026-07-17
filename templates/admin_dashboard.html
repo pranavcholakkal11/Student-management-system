@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+          <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+
+<body>
+
+<div class="admin-dashboard">
+
+    <h1>🎓 Student Portal Admin</h1>
+
+    <p class="welcome">
+        Welcome,
+        <strong>{{ admin }}</strong>
+    </p>
+
+    <!-- ===========================
+            Statistics
+    ============================ -->
+
+    <div class="admin-cards">
+
+        <div class="admin-card">
+
+            <h2>{{ total_students }}</h2>
+
+            <p>Total Students</p>
+
+        </div>
+
+        <div class="admin-card">
+
+            <h2>{{ total_courses }}</h2>
+
+            <p>Courses</p>
+
+        </div>
+
+        <div class="admin-card">
+
+            <h2>{{ today_logins }}</h2>
+
+            <p>Today's Logins</p>
+
+        </div>
+
+    </div>
+
+    <!-- ===========================
+            Buttons
+    ============================ -->
+
+    <div class="admin-buttons">
+
+        <a href="{{ url_for('students') }}">
+
+            <button class="blue">
+
+                👨‍🎓 View Students
+
+            </button>
+
+        </a>
+
+        <a href="/student_logins">
+
+            <button class="green">
+
+                📊 Login History
+
+            </button>
+
+        </a>
+
+        <a href="{{ url_for('admin_change_password') }}">
+
+    <button class="orange">
+
+        🔒 Change Password
+
+    </button>
+
+</a>
+
+        <a href="{{ url_for('admin_logout') }}">
+
+            <button class="red">
+
+                🚪 Logout
+
+            </button>
+
+        </a>
+
+    </div>
+
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+
+<script>
+
+{% for category, message in messages %}
+
+Swal.fire({
+
+    icon: "{{ category }}",
+
+    title: "{{ message }}",
+
+    confirmButtonColor: "#2563eb",
+
+    confirmButtonText: "OK"
+
+});
+
+{% endfor %}
+
+</script>
+
+{% endif %}
+{% endwith %}
+
+</body>
+
+</html> 

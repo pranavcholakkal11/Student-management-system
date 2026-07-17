@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Profile</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Edit Profile</h1>
+
+<form action="{{ url_for('update_profile') }}" method="POST">
+
+<label>First Name</label>
+<input type="text"
+       name="firstname"
+       value="{{ student[2] }}"
+       required>
+
+<label>Last Name</label>
+<input type="text"
+       name="lastname"
+       value="{{ student[3] }}"
+       required>
+
+<label>Mobile Number</label>
+<input type="tel"
+       name="mobile"
+       maxlength="10"
+       value="{{ student[6] }}"
+       required>
+
+<label>Address</label>
+<textarea name="address" required>{{ student[7] }}</textarea>
+
+<label>City</label>
+<input type="text"
+       name="city"
+       value="{{ student[8] }}"
+       required>
+
+<button type="submit" class="blue">
+Save Changes
+</button>
+
+</form>
+
+<br>
+
+<a href="{{ url_for('dashboard') }}">
+    <button type="submit" class="green"> Back</button>
+</a>
+
+</div>
+
+</body>
+
+</html>
